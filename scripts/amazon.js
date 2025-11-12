@@ -85,13 +85,13 @@ document.querySelectorAll('.js-add-to-cart')
       
        
     
-              // const productContainer = button.closest('.product-container');
-              // const addMessage = productContainer.querySelector('.js-added-message');
+              const productContainer = button.closest('.product-container');
+              const addMessage = productContainer.querySelector('.js-added-message');
 
-              // addMessage.classList.add('visible');
-              // setTimeout(() => {
-              //   addMessage.classList.remove('visible')
-              // }, 2000);
+              addMessage.classList.add('visible');
+              setTimeout(() => {
+                addMessage.classList.remove('visible')
+              }, 2000);
 
   });
 });
