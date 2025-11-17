@@ -75,13 +75,10 @@ export function renderPaymentSummary() {
   
   `;
 
-  const checkoutItemsHTML = ` Checkout (<a class="return-to-home-link"
-            href="amazon.html">${getCartQuantity()} items</a>)`;
+  
   
 
   document.querySelector('.js-payment-summary')
   .innerHTML = paymentSummaryHTML;
 
-  document.querySelector('.js-checkout-quantity')
-  .innerHTML = checkoutItemsHTML;
 }

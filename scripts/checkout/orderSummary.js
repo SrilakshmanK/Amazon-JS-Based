@@ -4,6 +4,7 @@ import { formatCurrency } from "../utils/money.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions,getDeliveryOption } from "../../data/deliveryOptions.js";
 import { renderPaymentSummary } from "./paymentSummary.js";
+import { renderCheckoutHeader } from "./checkoutHeader.js";
 // const today = dayjs();
 // const deliverydate = today.add(7, 'days');
 // console.log(deliverydate.format('dddd, MMMM D'));
@@ -126,6 +127,7 @@ export function renderOrderSummary(){
         const productId = link.dataset.productId;
         removeFromCart(productId);
         renderPaymentSummary();
+        renderCheckoutHeader();
         const container = document.querySelector(`.js-cart-item-container-${productId}`);
         //console.log(container); 
         container.remove();
