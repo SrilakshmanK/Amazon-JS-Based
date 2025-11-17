@@ -1,6 +1,6 @@
   import {formatCurrency} from '../scripts/utils/money.js'
   // Basic test case 
-  console.log('test suite : formatCurrency')
+  console.log('test suite : ')
   console.log('Converts cents to dollars')
   if(formatCurrency(2095) === '20.95'){
     console.log('passed');
