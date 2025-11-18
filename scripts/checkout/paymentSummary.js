@@ -24,8 +24,8 @@ export function renderPaymentSummary() {
   const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
   const taxCents = totalBeforeTaxCents * 0.1; // 10 % tax 
   const totalCents = totalBeforeTaxCents + taxCents;
-  console.log(totalBeforeTaxCents)
-  console.log(totalCents);
+  // console.log(totalBeforeTaxCents)
+  // console.log(totalCents);
 
 
   const paymentSummaryHTML = `  
