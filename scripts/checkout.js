@@ -9,19 +9,42 @@ import { loadCart } from "../data/cart.js";
 
 //import '../data/backend-practice.js'
 
+// Async Await Method 
+async function loadPage(){
+
+
+  await loadProductsFetch();
+
+  await  new Promise((resolve)=>{
+     loadCart(()=>{
+      resolve();
+     });
+   });
+
+    renderOrderSummary();
+    renderPaymentSummary();
+    renderCheckoutHeader(); 
+
+  
+}
+
+loadPage();
+
+/*  New Promise Method
 Promise.all([
   loadProductsFetch(),
   new Promise((resolve)=>{
      loadCart(()=>{
       resolve();
      });
-   })
+   });
 ]).then((results)=>{
     console.log(results)
     renderOrderSummary();
     renderPaymentSummary();
     renderCheckoutHeader();  
-});
+});*/
+
 /* OLd Promise Method
 new Promise((resolve) => {
   loadProducts(() => {
@@ -78,5 +101,22 @@ new Promise((resolve)=>{
   });
 }).then(()=>{
   console.log("next step")
+})
+*/
+
+
+
+
+
+
+/*  better understnading for the async 
+async function loadPage(){
+  console.log('load page')
+  return 'value1'; // like in promise resolve(value1);
+}
+
+loadPage().then((value)=>{
+  console.log('next step')
+  console.log(value)
 })
 */
