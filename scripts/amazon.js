@@ -1,12 +1,12 @@
-import { cart,addToCart} from "../data/cart.js";
-import {products,loadProducts} from "../data/products.js"
+import { cart, addToCart } from "../data/cart.js";
+import { products, loadProducts } from "../data/products.js"
 import { formatCurrency } from "./utils/money.js";
 loadProducts(renderProductsGrid);
 
-function renderProductsGrid(){
+function renderProductsGrid() {
   let productHTML = ``;
-  products.forEach((product)=>{
-    productHTML  += `<div class="product-container">
+  products.forEach((product) => {
+    productHTML += `<div class="product-container">
             <div class="product-image-container">
               <img class="product-image"
                 src="${product.image}">
@@ -57,6 +57,7 @@ function renderProductsGrid(){
             </button>
           </div>
   `
+  updateCartQuantity();
 
   });
 
@@ -64,39 +65,47 @@ function renderProductsGrid(){
 
   // Update Cart quantity function 
 
-  function updateCartQuantity(){
+  function updateCartQuantity() {
 
     let cartQuantity = 0;
-      cart.forEach((cartItem)=>{
-        cartQuantity += cartItem.quantity;
-      })
-      document.querySelector('.js-cart-quantity')
+    cart.forEach((cartItem) => {
+      cartQuantity += cartItem.quantity;
+    })
+    document.querySelector('.js-cart-quantity')
       .innerHTML = cartQuantity
 
   }
 
   document.querySelector('.js-products-grid')
-  .innerHTML = productHTML;
+    .innerHTML = productHTML;
 
   document.querySelectorAll('.js-add-to-cart')
-  .forEach((button)=>{
-    button.addEventListener('click',()=>{
-      const productId = button.dataset.productId;
+    .forEach((button) => {
+      button.addEventListener('click', () => {
 
-      addToCart(productId);
-      updateCartQuantity();
+        console.log(button);
+        console.log(button.parentElement);
+        console.log(button.closest('.product-container'));
 
-        
-        
-      
-                const productContainer = button.closest('.product-container');
-                const addMessage = productContainer.querySelector('.js-added-message');
+        const productId = button.dataset.productId;
 
-                addMessage.classList.add('visible');
-                setTimeout(() => {
-                  addMessage.classList.remove('visible')
-                }, 2000);
+        const productContainer = button.closest('.product-container');
 
+        // Get selected quantity
+        const quantitySelector = productContainer.querySelector("select");
+        const quantity = Number(quantitySelector.value);
+
+        // Add to cart with quantity
+        addToCart(productId, quantity);
+
+        updateCartQuantity();
+
+        // Show "Added" message
+        const addMessage = productContainer.querySelector('.js-added-message');
+        addMessage.classList.add('visible');
+        setTimeout(() => {
+          addMessage.classList.remove('visible');
+        }, 2000);
+      });
     });
-  });
 }

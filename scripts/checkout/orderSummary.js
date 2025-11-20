@@ -5,6 +5,7 @@ import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
 import {renderPaymentSummary} from './paymentSummary.js';
+import { renderCheckoutHeader } from './checkoutHeader.js';
 
 export function renderOrderSummary() {
   let cartSummaryHTML = '';
@@ -51,7 +52,7 @@ export function renderOrderSummary() {
               <span>
                 Quantity: <span class="quantity-label">${cartItem.quantity}</span>
               </span>
-              <span class="update-quantity-link link-primary">
+              <span class="update-quantity-link link-primary  js-update-link">
                 Update
               </span>
               <span class="delete-quantity-link link-primary js-delete-link
@@ -130,8 +131,61 @@ export function renderOrderSummary() {
         container.remove();
 
         renderPaymentSummary();
+        renderCheckoutHeader();
       });
     });
+
+
+    // Update 
+    document.querySelectorAll('.js-update-link')
+  .forEach((updateLink) => {
+    updateLink.addEventListener('click', () => {
+      const container = updateLink.closest('.product-quantity');
+      const productId = updateLink.closest('.js-cart-item-container')
+                                  .classList[2]
+                                  .replace('js-cart-item-container-', '');
+
+      const currentQuantity = container.querySelector('.quantity-label').innerText;
+
+      container.innerHTML = `
+        <div class="quantity-update-container">
+          <input type="number" min="1" value="${currentQuantity}" class="quantity-input">
+          <button class="save-quantity button-primary">Save</button>
+          <button class="cancel-quantity link-primary">Cancel</button>
+        </div>
+      `;
+
+      // SAVE
+      container.querySelector('.save-quantity')
+        .addEventListener('click', () => {
+          const newQuantity = Number(container.querySelector('.quantity-input').value);
+
+          // Update cart
+          let item = cart.find((c) => c.productId === productId);
+          item.quantity = newQuantity;
+
+          // Save to storage
+          localStorage.setItem('cart', JSON.stringify(cart));
+
+          // Re-render
+          renderOrderSummary();
+          renderPaymentSummary();
+          renderCheckoutHeader();
+
+          // Also update top cart
+          document.querySelector('.js-cart-quantity').innerHTML = 
+              cart.reduce((sum, item) => sum + item.quantity, 0);
+        });
+
+      // CANCEL
+      container.querySelector('.cancel-quantity')
+        .addEventListener('click', () => {
+          renderOrderSummary();
+          renderPaymentSummary();
+        });
+    });
+  });
+
 
   document.querySelectorAll('.js-delivery-option')
     .forEach((element) => {
